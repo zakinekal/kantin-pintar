@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riwayat - Kantin Pintar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <div id="pesan" class="pesan sembunyi"></div>
+  <main>
+    <h2>Riwayat transaksi</h2>
+    <p><a href="/api/transaksi.csv"><button>Unduh CSV</button></a></p>
+    <table>
+      <thead>
+        <tr><th>Waktu</th><th>Pelanggan</th><th>Slot</th><th>Barang</th><th>Harga</th><th>Saldo</th><th>Keterangan</th></tr>
+      </thead>
+      <tbody id="isi"></tbody>
+    </table>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    pasangNav("riwayat.html");
+
+    async function muat() {
+      const d = await api("/api/transaksi");
+      $("isi").innerHTML = d.map((t) =>
+        '<tr class="' + t.jenis + '"><td>' + esc(t.waktu) + "</td><td>" + esc(t.nama) + "</td><td>" + t.slot +
+        "</td><td>" + esc(t.barang) + "</td><td>" + rp(t.harga) + "</td><td>" +
+        (t.jenis === "bayar" ? rp(t.saldo) : "-") + "</td><td>" + NAMA_JENIS[t.jenis] + "</td></tr>"
+      ).join("") || '<tr><td colspan="7">Belum ada transaksi</td></tr>';
+    }
+
+    muat();
+    setInterval(() => muat().catch(() => {}), 3000);
+  </script>
+</body>
+</html>

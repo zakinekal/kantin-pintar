@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pelanggan - Kantin Pintar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <div id="pesan" class="pesan sembunyi"></div>
+  <main>
+    <h2>Pelanggan</h2>
+    <table>
+      <thead><tr><th>UID kartu</th><th>Nama</th><th>Saldo</th><th>Chat ID Telegram</th></tr></thead>
+      <tbody id="isi"></tbody>
+    </table>
+    <p>Klik baris untuk mengubah datanya.</p>
+
+    <div class="form">
+      <h3>Tambah / ubah pelanggan</h3>
+      <label>UID kartu (huruf besar tanpa spasi, contoh F319B8FC)</label>
+      <input id="uid">
+      <label>Nama</label>
+      <input id="nama">
+      <label>Saldo (dummy)</label>
+      <input id="saldo" type="number" value="0">
+      <label>Chat ID Telegram</label>
+      <input id="chat">
+      <button onclick="simpan()">Simpan</button>
+      <button class="abu" onclick="tesTelegram()">Tes Telegram</button>
+    </div>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    pasangNav("pelanggan.html");
+    let daftar = [];
+
+    async function muat() {
+      daftar = await api("/api/pelanggan");
+      $("isi").innerHTML = daftar.map((p, i) =>
+        '<tr onclick="isi(' + i + ')"><td>' + esc(p.uid) + "</td><td>" + esc(p.nama) + "</td><td>" +
+        rp(p.saldo) + "</td><td>" + esc(p.chat_id || "-") + "</td></tr>"
+      ).join("");
+    }
+
+    function isi(i) {
+      const p = daftar[i];
+      $("uid").value = p.uid;
+      $("nama").value = p.nama;
+      $("saldo").value = p.saldo;
+      $("chat").value = p.chat_id || "";
+    }
+
+    async function simpan() {
+      try {
+        await api("/api/pelanggan", {
+          uid: $("uid").value.replace(/\s/g, ""),
+          nama: $("nama").value.trim(),
+          saldo: Number($("saldo").value) || 0,
+          chat_id: $("chat").value.trim(),
+        });
+        pesan("Tersimpan");
+        muat();
+      } catch (e) {
+        pesan(e.message, true);
+      }
+    }
+
+    async function tesTelegram() {
+      try {
+        await api("/api/tes-telegram", {});
+        pesan("Tes dikirim, cek Telegram");
+      } catch (e) {
+        pesan(e.message, true);
+      }
+    }
+
+    muat();
+  </script>
+</body>
+</html>

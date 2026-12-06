@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f3f4f6; color: #1f2937; }
+nav { background: #1f2937; color: #fff; padding: 12px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+nav a { color: #d1d5db; text-decoration: none; padding: 4px 8px; border-radius: 4px; }
+nav a.aktif { background: #374151; color: #fff; }
+nav button { margin-left: auto; }
+main { max-width: 900px; margin: 20px auto; padding: 0 16px; }
+.baris { display: flex; gap: 16px; flex-wrap: wrap; }
+.kartu { background: #fff; border-radius: 8px; padding: 16px; flex: 1; min-width: 240px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.kartu h3 { margin-top: 0; }
+.lencana { font-size: 13px; padding: 3px 10px; border-radius: 12px; color: #fff; background: #9ca3af; vertical-align: middle; }
+.lencana.hijau { background: #16a34a; }
+.lencana.merah { background: #dc2626; }
+.status { font-weight: bold; padding: 6px 10px; border-radius: 6px; background: #e5e7eb; }
+.status.siaga { background: #dcfce7; color: #166534; }
+.status.menunggu { background: #fef3c7; color: #92400e; }
+button { background: #2563eb; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+button.abu { background: #6b7280; }
+button.merah { background: #dc2626; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+th { background: #f9fafb; }
+tr.selisih td { background: #fee2e2; color: #991b1b; font-weight: bold; }
+tr.batal td { color: #6b7280; }
+tbody tr[onclick] { cursor: pointer; }
+input { padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; width: 100%; margin: 4px 0 10px; }
+.form { background: #fff; padding: 16px; border-radius: 8px; margin-top: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.pesan { position: fixed; top: 12px; right: 12px; padding: 10px 16px; border-radius: 6px; color: #fff; z-index: 10; }
+.pesan.baik { background: #16a34a; }
+.pesan.salah { background: #dc2626; }
+.pesan.sembunyi { display: none; }
+.login { max-width: 320px; margin: 80px auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.galat { color: #dc2626; min-height: 20px; }

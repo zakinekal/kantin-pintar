@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.db
+/backend/config.py
+/esp8266/kantin/secrets.h
+/backend/tes.py
+/backend/kontrol.py
+/backend/esp_palsu.py

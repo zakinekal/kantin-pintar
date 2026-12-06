@@ -1,0 +1,6 @@
+ADMIN_USER = "admin"
+ADMIN_SANDI = "ganti-sandi-admin"
+API_KEY = "ganti-kunci-alat"
+SECRET_KEY = "ganti-teks-acak"
+TOKEN_BOT = ""
+CHAT_ID = ""

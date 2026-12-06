@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Kantin Pintar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <div id="pesan" class="pesan sembunyi"></div>
+  <main>
+    <h2>Dashboard <span id="alat" class="lencana">memuat...</span></h2>
+    <div id="slot" class="baris"></div>
+
+    <h3>Transaksi terbaru</h3>
+    <table>
+      <thead><tr><th>Waktu</th><th>Pelanggan</th><th>Barang</th><th>Keterangan</th><th>Saldo</th></tr></thead>
+      <tbody id="isi"></tbody>
+    </table>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    pasangNav("index.html");
+    const NAMA_STATUS = { nonaktif: "Nonaktif", siaga: "Siaga", menunggu: "Menunggu bayar" };
+
+    async function aksi(id, jalan) {
+      try {
+        await api("/api/slot/" + id + "/" + jalan, {});
+        muatSlot();
+      } catch (e) {
+        pesan(e.message, true);
+      }
+    }
+
+    async function muatSlot() {
+      const d = await api("/api/slot");
+      $("alat").textContent = d.alat_online ? "Alat online" : "Alat offline";
+      $("alat").className = "lencana " + (d.alat_online ? "hijau" : "merah");
+      $("slot").innerHTML = d.slot.map((s) => {
+        let tombol = "";
+        if (s.status === "nonaktif") tombol = '<button onclick="aksi(' + s.id + ",'aktifkan')\">Aktifkan</button>";
+        if (s.status === "siaga") tombol = '<button class="abu" onclick="aksi(' + s.id + ",'nonaktifkan')\">Nonaktifkan</button>";
+        if (s.status === "menunggu") tombol = '<button class="merah" onclick="aksi(' + s.id + ",'batal')\">Batalkan</button>";
+        const sisa = s.status === "menunggu" ? " (" + s.sisa + " dtk)" : "";
+        return '<div class="kartu"><h3>Slot ' + s.id + ": " + esc(s.barang) + "</h3>" +
+          "<p>" + rp(s.harga) + "</p>" +
+          "<p>Sensor: <b>" + (s.ir ? "Ada barang" : "Kosong") + "</b></p>" +
+          '<p class="status ' + s.status + '">' + NAMA_STATUS[s.status] + sisa + "</p>" + tombol + "</div>";
+      }).join("");
+    }
+
+    async function muatTransaksi() {
+      const d = await api("/api/transaksi");
+      $("isi").innerHTML = d.slice(0, 5).map((t) =>
+        '<tr class="' + t.jenis + '"><td>' + esc(t.waktu) + "</td><td>" + esc(t.nama) + "</td><td>" +
+        esc(t.barang) + "</td><td>" + NAMA_JENIS[t.jenis] + "</td><td>" + (t.jenis === "bayar" ? rp(t.saldo) : "-") + "</td></tr>"
+      ).join("") || '<tr><td colspan="5">Belum ada transaksi</td></tr>';
+    }
+
+    muatSlot();
+    muatTransaksi();
+    setInterval(() => muatSlot().catch(() => {}), 1000);
+    setInterval(() => muatTransaksi().catch(() => {}), 3000);
+  </script>
+</body>
+</html>
